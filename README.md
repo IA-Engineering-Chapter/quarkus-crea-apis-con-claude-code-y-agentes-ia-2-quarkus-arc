@@ -4,7 +4,7 @@ Skill para [Claude Code](https://claude.com/claude-code) que genera proyectos [Q
 
 Le pides a Claude «créame una API básica en Quarkus para manejar productos» y obtienes un proyecto con controllers, services, repositories, models, DTO, mappers y tests.
 
-> Este repositorio es una plantilla con la skill. No incluye una aplicación Quarkus en la raíz: la genera la skill.
+> Esta rama incluye, además de la skill, el proyecto Quarkus base que generó (`2-quarkus-arc`), todavía sin recursos de negocio. Para empezar un proyecto con otro nombre, usa la rama `main`, que solo contiene la skill.
 
 ## Qué genera
 
@@ -31,7 +31,7 @@ Le pides a Claude «créame una API básica en Quarkus para manejar productos» 
 1. Clona esta plantilla en una carpeta con el nombre de tu proyecto, porque ese nombre será el `artifactId`:
 
    ```bash
-   git clone <url-del-repositorio> mi-api
+   git clone -b main <url-del-repositorio> mi-api
    ```
 
    O copia solo la skill en un proyecto tuyo:
@@ -129,6 +129,12 @@ Es una muestra pequeña, con una ejecución por tarea y versión. Además, mucho
 ├── .gitignore
 ├── CLAUDE.md                            registro de la skill y reglas de activación
 ├── README.md
+├── pom.xml
+├── mvnw, mvnw.cmd, .mvn/                Maven Wrapper
+├── src/main/
+│   ├── java/                            packages de cada capa
+│   ├── resources/application.properties
+│   └── docker/                          Dockerfiles de Quarkus
 └── .claude/skills/quarkus-best-practices/
     ├── SKILL.md                         instrucciones y convenciones
     ├── scripts/scaffold.py              generador del proyecto
