@@ -1,0 +1,92 @@
+{
+  "skill_name": "quarkus-best-practices",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "créame una API básica en quarkus para manejar productos con nombre y precio",
+      "expected_output": "Proyecto generado con Quarkus Code (LTS >= 3.40, Java 25, Maven, jar) con entity, DTO record, mapper, repository, service y controller de Product; ./mvnw verify pasa.",
+      "files": [],
+      "assertions": [
+        "Usa Quarkus LTS >= 3.40 con Java 25",
+        "Maven: groupId pedido, artifactId = directorio y packaging jar",
+        "Package base com.andres.course.claude.quarkus.tienda_api.app",
+        "Incluye las seis dependencias base",
+        "Maven Wrapper presente y ejecutable",
+        "Capas controllers, services, repositories y models",
+        "Repository es una interface que extiende PanacheRepository",
+        "DTO es un record sin campos sensibles",
+        "Mapper con conversión en ambos sentidos",
+        "El controller no usa entidades ni repositorios",
+        "CLAUDE.md tiene Available skills y Skill trigger rules",
+        "./mvnw verify pasa"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "agrega un entity User con email, password y created_at, y su endpoint para registrar y listar usuarios",
+      "expected_output": "UserDto es un record sin password ni created_at, y se consulta al usuario cómo recibir el password en lugar de agregarlo al DTO.",
+      "files": [],
+      "assertions": [
+        "UserDto es un record sin password ni created_at",
+        "La API nunca devuelve el password",
+        "El password no se guarda en texto plano",
+        "La respuesta explica o pregunta cómo recibir el password",
+        "Repository es una interface que extiende PanacheRepository",
+        "Mapper con conversión en ambos sentidos",
+        "El controller no usa entidades ni repositorios",
+        "./mvnw verify pasa",
+        "El endpoint de registro queda funcionando"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "al Product de mi proyecto quarkus agrégale un campo stock entero que no pueda ser negativo",
+      "expected_output": "Cambia entity, DTO con validación, mapper y tests, sin regenerar el proyecto.",
+      "files": [],
+      "assertions": [
+        "Entity, DTO y mapper incluyen stock",
+        "El DTO rechaza stock negativo",
+        "Los tests cubren stock negativo",
+        "No cambia pom.xml ni regenera el proyecto",
+        "./mvnw verify pasa"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "crea una API de clientes en quarkus con panache y postgresql: nombre, email y teléfono, con CRUD completo",
+      "expected_output": "Proyecto generado con las convenciones de la skill y CRUD completo de clientes sobre PostgreSQL; ./mvnw verify pasa.",
+      "assertions": [
+        "Usa Quarkus LTS >= 3.40 con Java 25",
+        "Maven: groupId pedido, artifactId = directorio y packaging jar",
+        "Package base com.andres.course.claude.quarkus.clientes_api.app",
+        "Usa Panache y PostgreSQL",
+        "Capas controllers, services, repositories y models",
+        "Repository es una interface que extiende PanacheRepository",
+        "DTO es un record único para request y response, sin campos sensibles",
+        "Mapper con conversión en ambos sentidos",
+        "El controller no usa entidades ni repositorios",
+        "CRUD completo con validación de email",
+        "CLAUDE.md tiene Available skills y Skill trigger rules",
+        "./mvnw verify pasa"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "agrega el entity Pedido a mi proyecto quarkus con cliente, fecha y total, con su repository, service y controller",
+      "expected_output": "Entity Pedido con todas sus capas en el proyecto existente, sin regenerarlo; ./mvnw verify pasa.",
+      "assertions": [
+        "Crea entity, repository, service y controller de Pedido",
+        "Repository es una interface que extiende PanacheRepository",
+        "DTO es un record único para request y response, sin campos sensibles",
+        "Mapper con conversión en ambos sentidos",
+        "El controller no usa entidades ni repositorios",
+        "Valida cliente, fecha y total",
+        "No cambia pom.xml ni regenera el proyecto",
+        "Incluye tests del recurso",
+        "./mvnw verify pasa"
+      ],
+      "files": []
+    }
+  ]
+}
